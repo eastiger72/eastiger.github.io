@@ -1,0 +1,344 @@
+:root {
+  --paper: #F7F4EC;
+  --paper-raised: #FFFFFF;
+  --ink: #26241F;
+  --ink-soft: #6B675C;
+  --teal: #1D5C5C;
+  --teal-dark: #123E3E;
+  --rust: #B5551E;
+  --line: #DCD5C4;
+  --mono: "SFMono-Regular", "Roboto Mono", Consolas, "Courier New", monospace;
+  --sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle paper texture via layered gradients */
+body {
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.brand-mark {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--paper);
+  background: var(--teal);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.updated {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.updated a {
+  border-bottom: 1px dotted var(--ink-soft);
+}
+
+.updated a:hover {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+
+#filter {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  min-width: 220px;
+}
+
+#filter::placeholder {
+  color: var(--ink-soft);
+}
+
+#filter:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+/* ---------- Catalog grid ---------- */
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .catalog {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  header {
+    align-items: flex-start;
+  }
+  #filter {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px 16px;
+  position: relative;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--teal);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(18, 62, 62, 0.08);
+}
+
+.card.featured {
+  border: 1.5px solid var(--teal);
+  background: linear-gradient(180deg, #EFF6F4 0%, var(--paper-raised) 60px);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.idx {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 3px;
+  padding: 2px 6px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.card.featured .idx {
+  background: var(--teal);
+}
+
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  font-size: 13.5px;
+}
+
+.links a {
+  padding: 3px 8px 3px 0;
+  color: var(--ink);
+  border-radius: 3px;
+}
+
+.links a:hover {
+  color: var(--rust);
+  text-decoration: underline;
+}
+
+.links a::after {
+  content: "·";
+  color: var(--line);
+  padding-left: 8px;
+  font-weight: 700;
+}
+
+.links a:last-child::after {
+  content: "";
+}
+
+.card[hidden] {
+  display: none;
+}
+
+/* ---------- Private / utility section ---------- */
+.private-section {
+  margin-top: 40px;
+}
+
+.private-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.private-toggle:hover {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.private-toggle .chev {
+  transition: transform 0.15s ease;
+}
+
+details[open] .private-toggle .chev {
+  transform: rotate(90deg);
+}
+
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+.private-body {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 700px) {
+  .private-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.priv-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rust);
+  border-radius: 6px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+}
+
+.priv-card h3 {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rust);
+}
+
+.priv-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.priv-card li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+
+.priv-card li:last-child {
+  border-bottom: none;
+}
+
+.priv-card li span:first-child {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.priv-card li span:last-child {
+  color: var(--ink-soft);
+  text-align: right;
+  word-break: break-all;
+}
+
+.priv-note {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+footer {
+  margin-top: 44px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-align: center;
+}
